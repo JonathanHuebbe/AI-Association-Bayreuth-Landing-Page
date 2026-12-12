@@ -37,13 +37,25 @@
       countUpcoming.textContent = String(upcoming.length);
     }
 
+    // Same calendar icon as in the "Important dates" sidebar on the home page
+    const CALENDAR_ICON =
+      '<svg class="dates-card-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"' +
+      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="3" y="5" width="18" height="16" rx="2.5"/>' +
+      '<line x1="3" y1="10" x2="21" y2="10"/>' +
+      '<line x1="8" y1="3" x2="8" y2="7"/>' +
+      '<line x1="16" y1="3" x2="16" y2="7"/>' +
+      '</svg>';
+
     function cardHtml(ev, state) {
       const cls = state === 'next' ? ' is-next' : state === 'past' ? ' is-past' : '';
       return (
         '<li class="dates-card' + cls + '" id="' + escapeHtml(ev.id) + '"' +
           (state === 'next' ? ' aria-current="date"' : '') + '>' +
           '<div class="dates-card-when">' +
-            '<time class="dates-card-date">' + escapeHtml(ev.date) + '</time>' +
+            '<span class="dates-card-day">' + CALENDAR_ICON +
+              '<time class="dates-card-date">' + escapeHtml(ev.date) + '</time>' +
+            '</span>' +
             '<span class="dates-card-time">' + escapeHtml(ev.time || '') + '</span>' +
           '</div>' +
           '<div class="dates-card-body">' +

@@ -11,21 +11,33 @@
   top: 2rem;
 }
 
+/* Status: small coloured dot + plain text (green = running, grey = done) */
 .project-status {
-  display: inline-block;
-  margin-top: 0.65rem;
-  padding: 0.16rem 0.55rem;
-  font-family: var(--font-mono);
-  font-size: var(--label-size);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
   color: var(--ink-soft);
-  border: 1px solid var(--rule);
+}
+
+.project-status::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
 }
 
 .project-status.is-active {
-  color: var(--green);
+  color: var(--ink);
+}
+
+.project-status.is-active::before {
+  background: var(--green);
+  opacity: 1;
 }
 
 .project-facts {
