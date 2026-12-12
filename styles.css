@@ -1,0 +1,732 @@
+/* ==========================================================================
+   BAYREUTH AI ASSOCIATION e.V.: FULL-BLEED KINETIC POSTER
+   No boxes. No SaaS templates. Pure Swiss kinetic typography + living graph.
+   ========================================================================== */
+
+:root {
+  --paper: #F4F2EC;
+  --ink: #0E110F;
+  --ink-surface: #1B231F;
+  --ink-body: rgba(14, 17, 15, 0.8);   /* running text */
+  --ink-soft: rgba(14, 17, 15, 0.56);
+  --rule: rgba(14, 17, 15, 0.14);
+
+  --green: #00875A;
+  --mint: #2EE59D;
+
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Two small mono sizes only: labels (uppercase) and data (dates, counts, domains) */
+  --label-size: 0.7rem;
+  --data-size: 0.76rem;
+  --display-tracking: -0.03em;
+  --display-size: clamp(1.5rem, 3.1vw, 2.9rem);
+  --display-weight: 600;
+
+  --pad: clamp(1.25rem, 3.2vw, 3rem);
+  --hero-top: clamp(1rem, 2.4vw, 2.25rem);
+
+  /* Shared rail position: the nav list starts at the same height on every page
+     (top padding + wordmark height + gap below the wordmark) */
+  --wm-h: calc(1rem + 2 * 0.76rem * 1.35);
+  --brand-gap: clamp(1.5rem, 3vw, 2.25rem);
+  --rail-top: calc(var(--hero-top) + var(--wm-h) + var(--brand-gap));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+  animation-timing-function: ease;
+}
+
+::view-transition-old(site-nav),
+::view-transition-new(site-nav),
+::view-transition-old(site-wordmark),
+::view-transition-new(site-wordmark) {
+  animation: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  overflow-x: clip; /* iOS Safari ignores overflow on body alone */
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body.is-dragging-logo {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   1. FULL-BLEED KINETIC POSTER HERO (100svh)
+   ========================================================================== */
+.poster-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--hero-top) var(--pad) 0;
+  overflow: visible;
+  user-select: none;
+}
+
+/* Dedicated open middle stage for the radial logo, zero text overlap */
+.poster-composition {
+  /* Not positioned: nav + dates sidebar are placed relative to .poster-hero,
+     so they share the exact rail height used on the subpages */
+  position: static;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(0.4rem, 1.2vh, 1rem) 0;
+}
+
+/* The logo canvas bleeds 48px past its stage; never let that widen the page */
+.poster-hero {
+  overflow-x: clip;
+}
+
+.poster-graph-stage {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  min-height: 200px;
+  width: 100%;
+  pointer-events: none;
+}
+
+.poster-canvas {
+  position: absolute;
+  inset: -64px -48px;
+  width: calc(100% + 96px);
+  height: calc(100% + 128px);
+  display: block;
+  pointer-events: none;
+}
+
+/* Top Poster Edge */
+.poster-top {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.poster-top .wordmark {
+  justify-self: start;
+}
+
+.poster-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.poster-social {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.home-menu-btn {
+  display: none;
+  padding: 0.45rem 0.85rem;
+  min-height: 38px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Main navigation: vertical list with rules, left of the logo.
+   On desktop it is fixed and vertically centred (see STICKY LEFT RAIL below) */
+.main-nav {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  top: var(--rail-top);
+  width: clamp(190px, 16vw, 240px);
+  display: flex;
+  flex-direction: column;
+  view-transition-name: site-nav;
+}
+
+/* Light list; the active row uses a soft green tint and left accent bar */
+.main-nav a {
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+
+.main-nav a:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.main-nav a:hover {
+  color: var(--ink);
+}
+
+.main-nav a.is-current {
+  background: rgba(0, 135, 90, 0.08);
+  box-shadow: inset 2px 0 0 var(--green);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+
+.social-arrow {
+  font-size: 0.8em;
+  transition: transform 0.2s ease;
+}
+
+.social-link:hover {
+  color: var(--green);
+}
+
+.social-link:hover .social-arrow {
+  transform: translate(2px, -2px);
+}
+
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  text-transform: none;
+  view-transition-name: site-wordmark;
+  background: var(--ink-surface);
+  color: var(--paper);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  transition: background 0.25s ease;
+}
+
+.wordmark:hover {
+  background: var(--green);
+}
+
+.wm-comment {
+  color: var(--mint);
+  font-style: italic;
+}
+
+.wordmark:hover .wm-comment {
+  color: var(--paper);
+}
+
+.wm-tag {
+  font-weight: 600;
+}
+
+/* Headline: the only element in the header, centred */
+.poster-headline {
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: calc(var(--display-size) * 0.8);
+  line-height: 1.05;
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.poster-headline .hl {
+  color: var(--green);
+}
+
+/* Bottom Poster Edge */
+/* ==========================================================================
+   2. ABOUT
+   ========================================================================== */
+.wrap {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.about {
+  padding: clamp(0.5rem, 1.5vw, 1.25rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Two columns on wide screens: intro left, body text right */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.about-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.1vw, 1.95rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.about-title .hl {
+  color: var(--green);
+}
+
+.about-lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.about-body {
+  padding-top: 0.4rem;
+  max-width: 64ch;
+  font-size: clamp(0.96rem, 1.05vw, 1.05rem);
+  line-height: 1.68;
+  color: var(--ink-body);
+}
+
+.about-body p {
+  margin: 0 0 1em;
+}
+
+.about-body p:last-child {
+  margin-bottom: 0;
+}
+
+.about-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.text-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 135, 90, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.text-link:hover {
+  color: var(--green);
+  text-decoration-color: var(--green);
+}
+
+/* ==========================================================================
+   3. TEAM PHOTO: in the left column of About, kept modest in size
+   ========================================================================== */
+.team-figure {
+  margin: clamp(1.5rem, 2.5vw, 2rem) 0 0;
+  max-width: 240px;
+}
+
+.team-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.team-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   4. ABOUT OUR MEETINGS
+   ========================================================================== */
+.meetings {
+  padding: 0 0 clamp(3rem, 6vw, 5rem);
+}
+
+.meetings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+
+/* Justified row: each track matches its photo's natural aspect ratio (w/h),
+   so all three images share the exact same height with zero cropping. */
+.meetings-gallery {
+  display: grid;
+  grid-template-columns: 1.7095fr 1.7778fr 1.3653fr;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  align-items: start;
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.meeting-figure {
+  margin: 0;
+}
+
+.meeting-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.meeting-figure figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   5. CONTACT & FOOTER
+   ========================================================================== */
+.contact {
+  padding: 0 0 clamp(3rem, 6vw, 4.75rem);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.contact-channels {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.94rem;
+}
+
+.contact-channels li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.contact-details {
+  align-self: end;
+}
+
+.contact-subhead {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+/* Board: same label | value grid as the contact channels; names link to mail */
+.board-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.94rem;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.board-row > .text-link {
+  justify-self: start;
+}
+
+.site-footer {
+  padding: 0 0 clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.4rem;
+}
+
+.footer-links a {
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--green);
+}
+
+/* ==========================================================================
+   STICKY LEFT RAIL ON THE HOME PAGE (desktop)
+   Wordmark + nav stay in place while scrolling, exactly like the sticky rail
+   on the subpages; the content below the hero moves into the same column.
+   ========================================================================== */
+@media (min-width: 821px) {
+  :root {
+    --rail-w: clamp(190px, 16vw, 240px);
+    --rail-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .poster-top .wordmark {
+    position: fixed;
+    z-index: 20;
+    left: var(--pad);
+    top: var(--hero-top);
+  }
+
+  /* The fixed wordmark leaves the grid flow: pin headline + actions to their columns */
+  .poster-top .poster-headline {
+    grid-column: 2;
+  }
+
+  .poster-top .poster-actions {
+    grid-column: 3;
+  }
+
+  /* Vertically centred in the window, on every page (see subpage.css) */
+  .main-nav {
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--rail-w);
+    background: var(--paper);
+  }
+
+  .about .wrap,
+  .meetings .wrap,
+  .contact .wrap,
+  .site-footer .wrap {
+    padding-left: calc(var(--pad) + var(--rail-w) + var(--rail-gap));
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 820px) {
+
+  /* Hero only as tall as its content, so the text follows the logo directly */
+  .poster-hero {
+    height: auto;
+    min-height: 0;
+  }
+
+  .poster-graph-stage {
+    flex: none;
+    aspect-ratio: 10 / 9;
+  }
+
+  .about-grid,
+  .meetings-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* One large photo, two smaller ones side by side */
+  .meetings-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
+  }
+
+  .meeting-figure:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .meeting-figure:not(:first-child) img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .about-body {
+    padding-top: 0;
+  }
+
+  /* Wordmark left, Menu button right; headline + social links neatly below */
+  .poster-top {
+    grid-template-columns: 1fr auto;
+    gap: 1.25rem 1rem;
+  }
+
+  .home-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .poster-actions {
+    display: contents;
+  }
+
+  .poster-top .home-menu-btn {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .poster-headline {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .poster-top .poster-social {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    justify-self: start;
+    gap: 1.15rem;
+    margin-top: -0.35rem;
+  }
+
+  /* Nav collapses into a clean dropdown menu on mobile (just like subpages) */
+  .main-nav {
+    display: none;
+  }
+
+  .main-nav.is-open {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--home-menu-top, 64px);
+    z-index: 25;
+    width: 100%;
+    transform: none;
+    background: var(--paper);
+    padding: 0.5rem var(--pad) 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 14px 32px rgba(14, 17, 15, 0.08);
+    max-height: calc(100svh - var(--home-menu-top, 64px));
+    overflow-y: auto;
+  }
+
+  .main-nav a {
+    padding: 0.72rem 0.7rem;
+  }
+
+  .contact-channels a {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-details {
+    margin-top: 0.5rem;
+    padding-top: 0;
+  }
+
+  /* Headline on two lines, larger, so it reads well on phones */
+  .poster-headline {
+    font-size: clamp(1.7rem, 7.5vw, 2.2rem);
+    line-height: 1.08;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .poster-headline span {
+    display: block;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .team-figure {
+    max-width: none;
+  }
+
+  .poster-top {
+    gap: 1.15rem 0.65rem;
+  }
+
+  .poster-social {
+    gap: 0.65rem;
+  }
+
+  .social-link {
+    font-size: 0.82rem;
+    gap: 0.3rem;
+  }
+
+}
+
+@media (max-width: 400px) {
+  .social-arrow {
+    display: none;
+  }
+}

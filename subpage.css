@@ -1,0 +1,359 @@
+/* ==========================================================================
+   SHARED SUBPAGE LAYOUT: CALM SWISS EDITORIAL SYSTEM
+   Used by dates.html, join.html, team.html, projects.html, resources.html.
+   Page-specific rules live in join-page.css, team-page.css, projects-page.css
+   and dates-page.css.
+   ========================================================================== */
+
+/* Mobile-only sticky header bar (on desktop, wordmark lives in the sticky left rail) */
+.subpage-header {
+  display: none;
+}
+
+.subpage-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.subpage-menu-btn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Shell: sticky left rail (wordmark + nav, exact width of .main-nav) + main content */
+.subpage-shell {
+  display: grid;
+  grid-template-columns: clamp(190px, 16vw, 240px) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-top: var(--hero-top);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.subpage-sidebar {
+  position: sticky;
+  top: var(--hero-top);
+}
+
+.sidebar-brand {
+  margin-bottom: var(--brand-gap);
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  view-transition-name: site-nav;
+}
+
+.side-nav a {
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+
+.side-nav a:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.side-nav a:hover {
+  color: var(--ink);
+}
+
+.side-nav a.is-current {
+  background: rgba(0, 135, 90, 0.08);
+  box-shadow: inset 2px 0 0 var(--green);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.subpage-main {
+  min-width: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  animation: pageFadeIn 0.22s ease both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.subpage-head {
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  max-width: 68ch;
+}
+
+.subpage-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.subpage-title .hl {
+  color: var(--green);
+}
+
+.subpage-lead {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.subpage-lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+
+/* Two-column Swiss section block */
+.sub-section {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.sub-section.sub-section-first {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.sub-section-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sub-section-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.sub-body {
+  max-width: 66ch;
+  font-size: clamp(0.95rem, 1.02vw, 1.02rem);
+  line-height: 1.68;
+  color: var(--ink-body);
+}
+
+.sub-body p {
+  margin: 0 0 1em;
+}
+
+.sub-body p:last-child {
+  margin-bottom: 0;
+}
+
+.sub-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Document / link rows (icon · title · meta ↗): resources, join, projects */
+.resource-list {
+  list-style: none;
+  margin: -0.45rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.resource-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.55rem 0.75rem;
+  margin: 0 -0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.resource-item:hover {
+  background: rgba(0, 135, 90, 0.065);
+}
+
+.resource-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  transition: color 0.18s ease;
+}
+
+.resource-icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.resource-item:hover .resource-icon-wrap {
+  color: var(--green);
+}
+
+.resource-title {
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.resource-item:hover .resource-title {
+  color: var(--green);
+}
+
+.resource-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--data-size);
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.resource-arrow {
+  width: 13px;
+  height: 13px;
+  opacity: 0.45;
+  transition: transform 0.18s ease, opacity 0.18s ease, color 0.18s ease;
+}
+
+.resource-item:hover .resource-meta {
+  color: var(--ink);
+}
+
+.resource-item:hover .resource-arrow {
+  opacity: 1;
+  color: var(--green);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 600px) {
+  .resource-item {
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: start;
+    padding: 0.65rem 0;
+    margin: 0;
+  }
+
+  .resource-title {
+    overflow-wrap: break-word;
+  }
+
+  .resource-meta {
+    grid-column: 2;
+    margin-top: -0.15rem;
+  }
+}
+
+/* Smaller titles for document lists inside running text (join + projects) */
+.project-resource-list .resource-title {
+  font-size: 0.92rem;
+}
+
+/* Desktop: the nav sits fixed and vertically centred, exactly like on index.html */
+@media (min-width: 821px) {
+  .side-nav {
+    position: fixed;
+    z-index: 20;
+    left: var(--pad);
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--rail-w);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 820px) {
+  .subpage-header {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .subpage-menu-btn {
+    min-height: 38px;
+    padding: 0.45rem 0.85rem;
+  }
+
+  .subpage-shell {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .subpage-sidebar {
+    position: static;
+  }
+
+  .sidebar-brand {
+    display: none;
+  }
+
+  .side-nav {
+    display: none;
+  }
+
+  .side-nav.is-open {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--mobile-header-h, 58px);
+    z-index: 19;
+    background: var(--paper);
+    padding: 0.5rem var(--pad) 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 14px 32px rgba(14, 17, 15, 0.08);
+    max-height: calc(100svh - var(--mobile-header-h, 58px));
+    overflow-y: auto;
+  }
+
+  .side-nav a {
+    padding: 0.72rem 0.7rem;
+  }
+
+  .sub-section {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

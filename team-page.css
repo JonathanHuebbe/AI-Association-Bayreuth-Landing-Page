@@ -1,0 +1,83 @@
+/* ==========================================================================
+   TEAM PAGE: MEMBER GRID & FOUNDERS
+   ========================================================================== */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.member-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 20%;
+  background: rgba(14, 17, 15, 0.05);
+}
+
+.member-name {
+  margin: 0.75rem 0 0.15rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.member-role {
+  margin: 0 0 0.35rem;
+  font-size: 0.84rem;
+  color: var(--ink-body);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.member-interests {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.founders-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 1.5rem;
+  font-size: 0.95rem;
+  color: var(--ink-body);
+}
+
+@media (max-width: 820px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .founders-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  /* Two photos per row keeps the team page short on phones */
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.75rem;
+  }
+
+  .member-name {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  .member-role {
+    font-size: 0.78rem;
+  }
+}

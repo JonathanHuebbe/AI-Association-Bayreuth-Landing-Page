@@ -1,0 +1,9 @@
+/* ==========================================================================
+   LEGAL PAGES: legal.html and privacy.html
+   Short text blocks, so no divider lines between the sections.
+   ========================================================================== */
+
+.legal-page .sub-section {
+  border-top: 0;
+  padding-top: 0;
+}

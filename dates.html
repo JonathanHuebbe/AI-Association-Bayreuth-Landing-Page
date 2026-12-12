@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Important Dates &amp; Timeline | Bayreuth AI Association e.V.</title>
+  <meta name="description"
+    content="Upcoming talks, workshops, meetings and past timeline of Bayreuth AI Association e.V." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bayreuth AI Association e.V." />
+  <meta property="og:title" content="Important Dates &amp; Timeline | Bayreuth AI Association e.V." />
+  <meta property="og:description"
+    content="Upcoming talks, workshops, meetings and past timeline of Bayreuth AI Association e.V." />
+  <meta property="og:image" content="assets/meeting-talk.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="js/components/scroll-reset.js?v=2"></script>
+
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
+
+  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="subpage.css?v=17" />
+  <link rel="stylesheet" href="dates-page.css?v=16" />
+</head>
+
+<body id="top">
+  <header class="subpage-header" id="subpageHeader" data-current="dates"></header>
+
+  <main class="subpage-main wrap">
+    <div class="subpage-head dates-head-compact">
+      <h1 class="subpage-title">Important <span class="hl">dates</span></h1>
+      <p class="subpage-lead">
+        During the lecture period we meet every other <strong>Thursday, 18:00–19:30</strong>, in building GW I.
+      </p>
+    </div>
+
+    <!-- Compact view switcher (avoids endless vertical scrolling) -->
+    <div class="dates-tabs" role="tablist" aria-label="Dates sections">
+      <button type="button" class="dates-tab is-active" role="tab" aria-selected="true" data-tab="upcoming">
+        Upcoming <span class="tab-count" id="countUpcoming">5</span>
+      </button>
+      <button type="button" class="dates-tab" role="tab" aria-selected="false" data-tab="talks">
+        Guest talks <span class="tab-count">18</span>
+      </button>
+      <button type="button" class="dates-tab" role="tab" aria-selected="false" data-tab="community">
+        Community &amp; workshops <span class="tab-count">29</span>
+      </button>
+    </div>
+
+    <!-- PANEL 1: UPCOMING -->
+    <section class="dates-panel is-active" id="upcoming" data-panel="upcoming" role="tabpanel">
+      <ol class="dates-catalog" id="datesCatalog" aria-label="All upcoming dates"></ol>
+    </section>
+
+    <!-- PANEL 2: GUEST TALKS -->
+    <section class="dates-panel" id="timeline" data-panel="talks" role="tabpanel" hidden>
+      <div class="year-filter" data-filter-for="talks" aria-label="Filter guest talks by year">
+        <button type="button" class="year-btn is-active" data-year="all">All</button>
+        <button type="button" class="year-btn" data-year="2026">2026</button>
+        <button type="button" class="year-btn" data-year="2025">2025</button>
+        <button type="button" class="year-btn" data-year="2024">2024</button>
+        <button type="button" class="year-btn" data-year="2023">2023</button>
+      </div>
+
+      <div class="timeline-year-group" data-year-group="2026">
+        <h2 class="timeline-year">2026</h2>
+        <ul class="archive-list">
+          <li><span class="archive-date">18 June</span><span>The Pleasure of Finding Things Out: Why Scientists Make
+              Great IT Consultants and Founders<span class="archive-speaker">Christian Schulz (CGI
+                Deutschland)</span></span></li>
+          <li><span class="archive-date">11 June</span><span>Promptables: Development of a video game with an LLM as
+              core mechanic<span class="archive-speaker">Paul Redetzky (Emergo Entertainment)</span></span></li>
+          <li><span class="archive-date">21 May</span><span>Beyond chatbots: Building truly adaptive AI for
+              learning<span class="archive-speaker">Meysam Shaygan (Wissero)</span></span></li>
+          <li><span class="archive-date">7 May</span><span>Multi-agent reinforcement learning<span
+                class="archive-speaker">Prof. Dr. Tommy Phan (Chair of AI &amp; Machine Learning, UBT)</span></span>
+          </li>
+          <li><span class="archive-date">13 January</span><span>Imperfect Explainable AI<span
+                class="archive-speaker">Prof. Dr. Niklas Kühl (Chair of Information Systems &amp; Human-Centric AI,
+                UBT/FIM)</span></span></li>
+        </ul>
+      </div>
+
+      <div class="timeline-year-group" data-year-group="2025">
+        <h2 class="timeline-year">2025</h2>
+        <ul class="archive-list">
+          <li><span class="archive-date">20 November</span><span>Guest Talk: Agentic AI Infrastructure<span
+                class="archive-speaker">Alois Kastner and Christian Hahn (LivingLogic)</span></span></li>
+          <li><span class="archive-date">13 November</span><span>Graph Neural Networks (GNNs)<span
+                class="archive-speaker">Prof. Dr. Ruben Mayer (Chair of Data Systems, UBT)</span></span></li>
+          <li><span class="archive-date">8 July</span><span>Guest Talk: Embedded AI<span class="archive-speaker">Dr.
+                Dominik Riedelbauch (Schaeffler Technologies)</span></span></li>
+          <li><span class="archive-date">10 June</span><span>Guest Talk: AI in Production<span
+                class="archive-speaker">Martin Braun (NeuroForge)</span></span></li>
+          <li><span class="archive-date">6 May</span><span>Guest Talk: Human-Centric Systems<span
+                class="archive-speaker">Prof. Dr. Niklas Kühl (UBT/FIM)</span></span></li>
+        </ul>
+      </div>
+
+      <div class="timeline-year-group" data-year-group="2024">
+        <h2 class="timeline-year">2024</h2>
+        <ul class="archive-list">
+          <li><span class="archive-date">26 November</span><span>Bridging the trust gap: Applied research towards (more)
+              reliable ML<span class="archive-speaker">Dr. Dominik Riedelbauch</span></span></li>
+          <li><span class="archive-date">25 October</span><span>Machine Learning in Data Driven Marketing<span
+                class="archive-speaker">Andreas Karasenko (Lecture Series on AI &amp; Society)</span></span></li>
+          <li><span class="archive-date">16 July</span><span>Transfer Learning Concepts and Strategies<span
+                class="archive-speaker">Pascal Fechner</span></span></li>
+          <li><span class="archive-date">2 July</span><span>Scikit-learn “on steroids” (GPU accelerated trees)<span
+                class="archive-speaker">Andreas Karasenko</span></span></li>
+          <li><span class="archive-date">11 June</span><span>Transformers for Time Series Data<span
+                class="archive-speaker">Dr. Jyotindra Narayan</span></span></li>
+          <li><span class="archive-date">4 June</span><span>Basics of PyTorch<span class="archive-speaker">Renato
+                Mio</span></span></li>
+          <li><span class="archive-date">7 May</span><span>Getting started with Environments and TensorFlow on
+              Windows<span class="archive-speaker">Andreas Karasenko</span></span></li>
+        </ul>
+      </div>
+
+      <div class="timeline-year-group" data-year-group="2023">
+        <h2 class="timeline-year">2023</h2>
+        <ul class="archive-list">
+          <li><span class="archive-date">17 October</span><span>Inaugural / Kick-off Meeting of the Bayreuth AI
+              Association</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PANEL 3: COMMUNITY & WORKSHOPS -->
+    <section class="dates-panel" id="community-archive" data-panel="community" role="tabpanel" hidden>
+      <div class="year-filter" data-filter-for="community" aria-label="Filter community events by year">
+        <button type="button" class="year-btn is-active" data-year="all">All</button>
+        <button type="button" class="year-btn" data-year="2026">2026</button>
+        <button type="button" class="year-btn" data-year="2025">2025</button>
+        <button type="button" class="year-btn" data-year="2024">2024</button>
+      </div>
+
+      <div class="timeline-year-group" data-year-group="2026">
+        <h2 class="timeline-year">2026</h2>
+        <ul class="archive-list">
+          <li><span class="archive-date">6 September</span><span>AI Social: Picnic at the Hofgarten</span></li>
+          <li><span class="archive-date">9 July</span><span>Final meeting for the Summer semester</span></li>
+          <li><span class="archive-date">8 July</span><span>AI Stammtisch: July Edition</span></li>
+          <li><span class="archive-date">3 June</span><span>AI Stammtisch: June Edition</span></li>
+          <li><span class="archive-date">28 May</span><span>Setting up an AI coding agent &amp; building a
+              website</span></li>
+          <li><span class="archive-date">6 May</span><span>AI Stammtisch: May Edition</span></li>
+          <li><span class="archive-date">30 April</span><span>Kick-off meeting for SS2026</span></li>
+          <li><span class="archive-date">23 April</span><span>Bayreuth AI @ Rondellvous 2026</span></li>
+          <li><span class="archive-date">6 February</span><span>Lunch social</span></li>
+          <li><span class="archive-date">29 January</span><span>Skill sharing &amp; semester wrap-up</span></li>
+        </ul>
+      </div>
+
+      <div class="timeline-year-group" data-year-group="2025">
+        <h2 class="timeline-year">2025</h2>
+        <ul class="archive-list">
+          <li><span class="archive-date">18 December</span><span>Winterdorf social &amp; skill sharing &amp;
+              coding</span></li>
+          <li><span class="archive-date">10 December</span><span>Company visit (TMT Business Solutions)</span></li>
+          <li><span class="archive-date">4 December</span><span>Skill sharing &amp; coding</span></li>
+          <li><span class="archive-date">30 October</span><span>Skill sharing &amp; coding</span></li>
+          <li><span class="archive-date">16 October</span><span>Kick-off meeting for WS25/26</span></li>
+          <li><span class="archive-date">13 October</span><span>Mensa Abend event</span></li>
+          <li><span class="archive-date">22 July</span><span>Final meeting for the Summer semester</span></li>
+          <li><span class="archive-date">24 June</span><span>Regular community meeting</span></li>
+          <li><span class="archive-date">31 May</span><span>Social time: AI Association goes to Nürnberg</span></li>
+          <li><span class="archive-date">20 May</span><span>Regular meeting</span></li>
+          <li><span class="archive-date">13 May</span><span>Regular community discussion</span></li>
+          <li><span class="archive-date">29 April</span><span>Kick-off meeting for SS2025</span></li>
+          <li><span class="archive-date">4 March</span><span>Next tasks planning: Mensa model (online)</span></li>
+          <li><span class="archive-date">21 January</span><span>Putting everything together</span></li>
+          <li><span class="archive-date">7 January</span><span>ML to predict trends in time series data</span></li>
+        </ul>
+      </div>
+
+      <div class="timeline-year-group" data-year-group="2024">
+        <h2 class="timeline-year">2024</h2>
+        <ul class="archive-list">
+          <li><span class="archive-date">17 December</span><span>Winterdorf Social Outing</span></li>
+          <li><span class="archive-date">10 December</span><span>ML approaches on the Mensa dataset</span></li>
+          <li><span class="archive-date">12 November</span><span>Exploration and analysis of the “Mensa” dataset</span>
+          </li>
+          <li><span class="archive-date">29 October</span><span>Kick-off meeting for WS24/25</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="subpageFooter"></footer>
+
+  <script src="js/components/site-nav.js?v=3"></script>
+  <script src="js/components/subpage-nav.js?v=2"></script>
+  <script src="data/dates.js?v=3"></script>
+  <script src="js/dates-page.js?v=16"></script>
+</body>
+
+</html>

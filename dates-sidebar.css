@@ -1,0 +1,131 @@
+/* ==========================================================================
+   COMPACT IMPORTANT DATES SIDEBAR COMPONENT
+   Mirrors .main-nav directly: same typography, rules, and calm single-line rhythm.
+   ========================================================================== */
+
+.dates-sidebar {
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  /* Centred like the nav; app.js then aligns its top edge with the nav's */
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(220px, 19vw, 275px);
+  display: flex;
+  flex-direction: column;
+}
+
+.dates-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.dates-sidebar-icon {
+  flex: none;
+  color: var(--green);
+}
+
+.dates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dates-item {
+  border-top: 1px solid var(--rule);
+}
+
+.dates-item-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: baseline;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+
+.dates-item-link:hover {
+  color: var(--ink);
+}
+
+.dates-item-date {
+  font-family: var(--font-mono);
+  font-size: var(--data-size);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.dates-item-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Upcoming event: green date, stronger title */
+.dates-item.is-next .dates-item-link {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dates-item.is-next .dates-item-date {
+  color: var(--green);
+  opacity: 1;
+}
+
+
+.dates-item.is-past .dates-item-link {
+  opacity: 0.5;
+}
+
+.dates-empty {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.dates-all-link {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+
+.dates-all-link:hover {
+  color: var(--green);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 820px) {
+  .dates-sidebar {
+    position: static;
+    transform: none;
+    width: 100%;
+    order: 2;
+    margin-top: 1rem;
+  }
+
+  /* On mobile, keep the hero compact: hide greyed-out past dates (they live on dates.html) */
+  .dates-item.is-past {
+    display: none;
+  }
+
+  .dates-item-link,
+  .dates-all-link {
+    padding: 0.7rem 0.7rem;
+  }
+}
