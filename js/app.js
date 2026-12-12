@@ -5,7 +5,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   initKineticPosterGraph();
   initNavScrollSpy();
-  alignDatesSidebar();
   initHomeMobileMenu();
   initSmoothAnchors();
 });
@@ -30,8 +29,8 @@ function initSmoothAnchors() {
     const startY = window.scrollY;
     const distance = targetY - startY;
     if (Math.abs(distance) < 2) return;
-    // Longer distance -> a bit longer, but always between 0.7s and 1.4s
-    const duration = Math.min(1400, Math.max(700, Math.abs(distance) * 0.6));
+    // Longer distance -> a bit longer, but always between 0.4s and 0.8s
+    const duration = Math.min(800, Math.max(400, Math.abs(distance) * 0.35));
     const start = performance.now();
     root.style.scrollBehavior = 'auto'; // avoid CSS smooth scroll fighting each step
 
@@ -67,15 +66,15 @@ function initSmoothAnchors() {
 
 // Mobile menu drawer on the homepage (matches subpage-nav.js)
 function initHomeMobileMenu() {
+  const header = document.getElementById('homeHeader');
   const btn = document.getElementById('homeMenuBtn');
   const nav = document.getElementById('mainNav');
-  const topBar = document.querySelector('.poster-top');
-  if (!btn || !nav) return;
+  if (!header || !btn || !nav) return;
 
   const setOpen = (open) => {
     if (open) {
-      const rect = btn.getBoundingClientRect();
-      document.documentElement.style.setProperty('--home-menu-top', Math.max(rect.bottom + 12, 56) + 'px');
+      // Right below the sticky top bar (same as on the subpages)
+      document.documentElement.style.setProperty('--home-menu-top', header.getBoundingClientRect().bottom + 'px');
     }
     nav.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', String(open));
@@ -92,7 +91,7 @@ function initHomeMobileMenu() {
   });
 
   document.addEventListener('click', (e) => {
-    if (nav.classList.contains('is-open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+    if (nav.classList.contains('is-open') && !nav.contains(e.target) && !header.contains(e.target)) {
       setOpen(false);
     }
   });
@@ -103,29 +102,6 @@ function initHomeMobileMenu() {
       btn.focus();
     }
   });
-}
-
-// Line the dates sidebar up with the top edge of the (centred) nav list
-function alignDatesSidebar() {
-  const nav = document.getElementById('mainNav');
-  const sidebar = document.getElementById('datesSidebar');
-  if (!nav || !sidebar) return;
-
-  function align() {
-    if (window.innerWidth <= 820 || getComputedStyle(nav).position !== 'fixed') {
-      sidebar.style.top = '';
-      sidebar.style.transform = '';
-      return;
-    }
-    const hero = sidebar.offsetParent;
-    const heroTop = hero ? hero.getBoundingClientRect().top + window.scrollY : 0;
-    sidebar.style.top = (nav.getBoundingClientRect().top - heroTop) + 'px';
-    sidebar.style.transform = 'none';
-  }
-
-  window.addEventListener('resize', align);
-  window.addEventListener('load', align);
-  align();
 }
 
 // Highlight the nav entry of the section currently in view (Home / Meetings / Contact)
@@ -168,7 +144,11 @@ function initKineticPosterGraph() {
   if (!hero || !stage || !canvas) return;
 
   const ctx = canvas.getContext('2d');
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Pixel ratio changes when the visitor zooms: read it again on every resize
+  let dpr = 1;
+  // Upper bound for the canvas backing store. Zooming out makes the canvas large in
+  // CSS pixels; without a cap it would redraw tens of millions of pixels per frame
+  const MAX_CANVAS_PIXELS = 4000000;
 
   let width = 0;
   let height = 0;
@@ -189,12 +169,31 @@ function initKineticPosterGraph() {
 
   function resize() {
     const rect = stage.getBoundingClientRect();
+    const fullW = rect.width + BLEED_X * 2;
+    const fullH = rect.height + BLEED_Y * 2;
+    let ratio = Math.min(window.devicePixelRatio || 1, 2);
+    ratio = Math.min(ratio, Math.sqrt(MAX_CANVAS_PIXELS / Math.max(fullW * fullH, 1)));
+    // Nothing changed (e.g. a resize event while scrolling on mobile): keep the canvas
+    if (rect.width === width && rect.height === height && ratio === dpr) return;
+
     width = rect.width;
     height = rect.height;
-    canvas.width = Math.round((width + BLEED_X * 2) * dpr);
-    canvas.height = Math.round((height + BLEED_Y * 2) * dpr);
+    dpr = ratio;
+    canvas.width = Math.round(fullW * dpr);
+    canvas.height = Math.round(fullH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, BLEED_X * dpr, BLEED_Y * dpr);
     buildRadialStructure();
+  }
+
+  // Zooming fires many resize events in a row: rebuild at most once per frame
+  let resizeFrame = null;
+  function scheduleResize() {
+    if (resizeFrame !== null) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = null;
+      resize();
+      wake();
+    });
   }
 
   function buildRadialStructure() {
@@ -310,7 +309,10 @@ function initKineticPosterGraph() {
     if (!document.hidden && isVisible && !reduceMotion.matches) triggerPulse(false);
   }, 1500);
 
-  hero.addEventListener('mousemove', (e) => {
+  // Only a real mouse makes the logo lean towards the cursor. Touch screens also
+  // report a "mouse" position after every tap; the logo would keep leaning there
+  hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
     const rect = stage.getBoundingClientRect();
     mouse.x = e.clientX - rect.left;
     mouse.y = e.clientY - rect.top;
@@ -319,8 +321,8 @@ function initKineticPosterGraph() {
     mouse.active = true;
   });
 
-  hero.addEventListener('mouseleave', () => {
-    mouse.active = false;
+  hero.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') mouse.active = false;
   });
 
   hero.addEventListener('click', (e) => {
@@ -345,6 +347,7 @@ function initKineticPosterGraph() {
   const drag = {
     active: false,
     moved: false,
+    touch: false,
     pointerId: null,
     startX: 0,
     startY: 0,
@@ -376,6 +379,7 @@ function initKineticPosterGraph() {
 
     drag.active = true;
     drag.moved = false;
+    drag.touch = e.pointerType !== 'mouse';
     drag.pointerId = e.pointerId;
     drag.startX = px;
     drag.startY = py;
@@ -397,9 +401,10 @@ function initKineticPosterGraph() {
     const rawY = py - drag.startY;
     if (Math.hypot(rawX, rawY) > 5) drag.moved = true;
 
-    // Gentle rubber-band pull
-    const maxPullX = Math.min(width * 0.06, 34);
-    const maxPullY = Math.min(height * 0.06, 30);
+    // Gentle rubber-band pull; with a finger only about half as far
+    const reach = drag.touch ? 0.5 : 1;
+    const maxPullX = Math.min(width * 0.06, 34) * reach;
+    const maxPullY = Math.min(height * 0.06, 30) * reach;
     drag.targetX = maxPullX * Math.tanh(rawX / (maxPullX * 2.2));
     drag.targetY = maxPullY * Math.tanh(rawY / (maxPullY * 2.2));
   });
@@ -419,15 +424,22 @@ function initKineticPosterGraph() {
   }
 
   hero.addEventListener('pointerup', releaseDrag);
-  hero.addEventListener('pointercancel', releaseDrag);
+  // Cancelled = the browser took over, e.g. a finger swiping up to scroll the page:
+  // let the logo spring back, but without the pulse a real drag gets
+  hero.addEventListener('pointercancel', (e) => {
+    drag.moved = false;
+    releaseDrag(e);
+  });
 
-  function animate() {
-    frame = null;
-    if (!reduceMotion.matches) time += 0.009;
-    ctx.clearRect(-BLEED_X, -BLEED_Y, width + BLEED_X * 2, height + BLEED_Y * 2);
+  // One physics step = 1/60 s, whatever the screen's refresh rate.
+  // Returns how far the nodes still moved, so the loop can stop once all is still.
+  function step() {
+    const still = reduceMotion.matches;
+    if (!still) time += 0.009;
 
-    smoothNx += ((mouse.active ? mouse.nx : 0) - smoothNx) * 0.05;
-    smoothNy += ((mouse.active ? mouse.ny : 0) - smoothNy) * 0.05;
+    const mouseOn = mouse.active && !still;
+    smoothNx += ((mouseOn ? mouse.nx : 0) - smoothNx) * 0.05;
+    smoothNy += ((mouseOn ? mouse.ny : 0) - smoothNy) * 0.05;
 
     // Subtle spring physics for logo drag & calm snap-back
     const stiffness = drag.active ? 0.2 : 0.12;
@@ -440,6 +452,7 @@ function initKineticPosterGraph() {
     const cx = width * 0.5;
     const cy = height * 0.5;
     const scrollScale = 1 + scrollProgress * 0.22;
+    let moved = Math.abs(drag.vx) + Math.abs(drag.vy) + Math.abs(smoothNx) + Math.abs(smoothNy);
 
     // Update node positions with gentle breathing, parallax, drag & cursor attraction
     nodes.forEach((n) => {
@@ -459,13 +472,13 @@ function initKineticPosterGraph() {
       ty += smoothNy * depth;
 
       // Organic micro-float
-      if (n.type !== 'hub') {
+      if (n.type !== 'hub' && !still) {
         tx += Math.cos(time * 1.4 + n.id) * 2.2;
         ty += Math.sin(time * 1.1 + n.id * 0.7) * 2.2;
       }
 
       // Magnetic cursor pull (paused while dragging so pull feels crisp)
-      if (mouse.active && !drag.active && n.type !== 'hub') {
+      if (mouseOn && !drag.active && n.type !== 'hub') {
         const mdx = mouse.x - tx;
         const mdy = mouse.y - ty;
         const dist = Math.hypot(mdx, mdy);
@@ -477,9 +490,40 @@ function initKineticPosterGraph() {
       }
 
       const ease = n.type === 'hub' ? 0.22 : n.type === 'mid' ? 0.15 : 0.11;
-      n.x += (tx - n.x) * ease;
-      n.y += (ty - n.y) * ease;
+      const ddx = (tx - n.x) * ease;
+      const ddy = (ty - n.y) * ease;
+      n.x += ddx;
+      n.y += ddy;
+      moved = Math.max(moved, Math.abs(ddx) + Math.abs(ddy));
     });
+
+    // Advance pulses; a pulse reaching a node spawns pulses along its outgoing edges
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      const p = pulses[i];
+      p.t += p.speed;
+      if (p.t < 1) continue;
+      if (p.stage === 0) {
+        edges
+          .filter((e) => e.from === p.to)
+          .forEach((nextEdge) => {
+            pulses.push({
+              from: nextEdge.from,
+              to: nextEdge.to,
+              t: 0,
+              speed: 0.018 + Math.random() * 0.01,
+              stage: 1
+            });
+          });
+      }
+      pulses.splice(i, 1);
+    }
+
+    return moved;
+  }
+
+  function draw() {
+    ctx.clearRect(-BLEED_X, -BLEED_Y, width + BLEED_X * 2, height + BLEED_Y * 2);
+    const scrollScale = 1 + scrollProgress * 0.22;
 
     ctx.save();
 
@@ -510,62 +554,88 @@ function initKineticPosterGraph() {
       }
     });
 
-    // Update & draw pulses
-    for (let i = pulses.length - 1; i >= 0; i--) {
-      const p = pulses[i];
-      p.t += p.speed;
-      if (p.t >= 1) {
-        if (p.stage === 0) {
-          edges
-            .filter((e) => e.from === p.to)
-            .forEach((nextEdge) => {
-              pulses.push({
-                from: nextEdge.from,
-                to: nextEdge.to,
-                t: 0,
-                speed: 0.018 + Math.random() * 0.01,
-                stage: 1
-              });
-            });
-        }
-        pulses.splice(i, 1);
-        continue;
-      }
-
+    // Draw pulses
+    ctx.fillStyle = '#F4F2EC';
+    pulses.forEach((p) => {
       const a = nodes[p.from];
       const b = nodes[p.to];
-      const px = a.x + (b.x - a.x) * p.t;
-      const py = a.y + (b.y - a.y) * p.t;
-
       ctx.beginPath();
-      ctx.arc(px, py, Math.max(stroke * 0.32, 1.5), 0, Math.PI * 2);
-      ctx.fillStyle = '#F4F2EC';
+      ctx.arc(a.x + (b.x - a.x) * p.t, a.y + (b.y - a.y) * p.t, Math.max(stroke * 0.32, 1.5), 0, Math.PI * 2);
       ctx.fill();
-    }
+    });
 
     // Draw nodes
+    ctx.fillStyle = '#00875A';
     nodes.forEach((n) => {
       if (n.type === 'arrow' || n.type === 'joint') return;
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r * scrollScale, 0, Math.PI * 2);
-      ctx.fillStyle = '#00875A';
       ctx.fill();
     });
 
     ctx.restore();
-    if (isVisible) frame = requestAnimationFrame(animate);
   }
+
+  // Frame pacing. Physics always runs in 1/60 s steps (so 120 Hz screens do not
+  // run the animation twice as fast and twice as expensive). The logo is redrawn
+  // at most 60 times a second while the visitor interacts with it, and 30 times
+  // a second while it just floats on its own. With "reduce motion" the loop
+  // stops as soon as everything has settled.
+  const STEP_MS = 1000 / 60;
+  let lastTime = 0;
+  let pending = 0;
+
+  function animate(now) {
+    frame = null;
+    // First frame after a pause: draw right away
+    const firstFrame = !lastTime;
+    if (firstFrame) {
+      lastTime = now;
+      pending = STEP_MS;
+    }
+    pending += Math.min(now - lastTime, 100); // after a pause, do not catch up for seconds
+    lastTime = now;
+
+    const interacting = mouse.active || drag.active;
+    const minGap = interacting ? STEP_MS : STEP_MS * 2;
+    let keepGoing = true;
+
+    if (firstFrame || pending >= minGap - 1) {
+      const steps = Math.max(1, Math.floor((pending + 1) / STEP_MS));
+      pending = Math.max(0, pending - steps * STEP_MS);
+      let moved = 0;
+      for (let i = 0; i < steps; i++) moved = step();
+      draw();
+      if (reduceMotion.matches && !drag.active && pulses.length === 0 && moved < 0.05) {
+        keepGoing = false;
+      }
+    }
+
+    if (keepGoing && isVisible) frame = requestAnimationFrame(animate);
+    else lastTime = 0;
+  }
+
+  // Start the loop again (after it stopped for "reduce motion" or off screen)
+  function wake() {
+    if (frame === null && isVisible) frame = requestAnimationFrame(animate);
+  }
+
+  ['pointerdown', 'pointermove', 'click'].forEach((type) => {
+    hero.addEventListener(type, wake, { passive: true });
+  });
+  window.addEventListener('scroll', wake, { passive: true });
+  reduceMotion.addEventListener('change', wake);
 
   // Only draw while the graph is on screen. Saves CPU/battery further down the page
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
       isVisible = entries[0].isIntersecting;
-      if (isVisible && frame === null) frame = requestAnimationFrame(animate);
+      wake();
     }).observe(stage);
   }
 
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', scheduleResize);
   resize();
   if (!reduceMotion.matches) triggerPulse(true);
-  animate();
+  wake();
 }

@@ -14,6 +14,12 @@
   var isReload = nav ? nav.type === 'reload' : performance.navigation && performance.navigation.type === 1;
   var root = document.documentElement;
 
+  // Once the visitor scrolls on their own, never move the page for them again
+  var userScrolled = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+    window.addEventListener(type, function () { userScrolled = true; }, { passive: true, once: true });
+  });
+
   // Coming from another page to an anchor (e.g. index.html#contact):
   // land on the section directly instead of visibly scrolling down from the top.
   if (!isReload) {
@@ -25,7 +31,7 @@
     };
     document.addEventListener('DOMContentLoaded', jump);
     window.addEventListener('load', function () {
-      jump(); // again, in case fonts/images shifted the layout
+      if (!userScrolled) jump(); // again, in case fonts/images shifted the layout
       setTimeout(function () { root.style.scrollBehavior = ''; }, 0);
     });
     return;
@@ -39,7 +45,11 @@
   function toTop() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
+  // Scroll restoration is off, so the browser will not move the page itself:
+  // once now and once when the page is built is enough. No extra jump on 'load',
+  // which could pull the visitor back up after they started scrolling.
   toTop();
-  document.addEventListener('DOMContentLoaded', toTop);
-  window.addEventListener('load', toTop);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!userScrolled) toTop();
+  });
 })();
