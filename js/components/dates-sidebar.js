@@ -47,7 +47,7 @@
         const fullTitle = escapeHtml(ev.title);
         const dateText = escapeHtml(ev.shortDate || ev.date);
         // Query instead of #hash: the browser does not jump, the page opens at the top
-        const href = 'dates.html?event=' + encodeURIComponent(ev.id);
+        const href = '/dates?event=' + encodeURIComponent(ev.id);
         const isNext = ev.id === nextId;
         const isPast = pastIds.has(ev.id);
         return (
@@ -79,7 +79,7 @@
         '<span>Important dates</span>' +
       '</div>' +
       listHtml +
-      '<a href="dates.html" class="dates-all-link">All dates →</a>';
+      '<a href="/dates" class="dates-all-link">All dates →</a>';
   }
 
   document.addEventListener('DOMContentLoaded', renderDatesSidebar);

@@ -17,20 +17,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Links use the short addresses the host serves (/team, not team.html).
+# Cloudflare Pages redirects team.html to /team, which costs an extra round trip
+# on every click. For local preview use a server that does the same, e.g. `npx serve`.
 NAV_ITEMS = [
-    ("home", "Home", "index.html"),
-    ("meetings", "About our meetings", "index.html#meetings"),
-    ("dates", "Important dates", "dates.html"),
-    ("projects", "Projects", "projects.html"),
-    ("team", "Team", "team.html"),
-    ("join", "Join &amp; support", "join.html"),
-    ("resources", "Resources", "resources.html"),
-    ("contact", "Contact", "index.html#contact"),
+    ("home", "Home", "/"),
+    ("meetings", "About our meetings", "/#meetings"),
+    ("dates", "Important dates", "/dates"),
+    ("projects", "Projects", "/projects"),
+    ("team", "Team", "/team"),
+    ("join", "Join &amp; support", "/join"),
+    ("resources", "Resources", "/resources"),
+    ("contact", "Contact", "/#contact"),
 ]
 
 FOOTER_LINKS = [
-    ("Legal Notice", "legal.html"),
-    ("Privacy / Disclaimer", "privacy.html"),
+    ("Legal Notice", "/legal"),
+    ("Privacy / Disclaimer", "/privacy"),
     ("↑ Top", "#top"),
 ]
 
@@ -48,12 +51,12 @@ PAGES = {
 
 
 def local_href(href, on_home):
-    """On the home page, links into index.html become in-page anchors."""
+    """On the home page, links to the home page become in-page anchors."""
     if not on_home:
         return href
-    if href == "index.html":
+    if href == "/":
         return "#top"
-    return re.sub(r"^index\.html(?=#)", "", href)
+    return re.sub(r"^/(?=#)", "", href)
 
 
 def nav_links(current, on_home, indent):
@@ -64,7 +67,7 @@ def nav_links(current, on_home, indent):
     return "\n".join(lines)
 
 
-def wordmark(indent, href="index.html"):
+def wordmark(indent, href="/"):
     return (
         f'{indent}<a href="{href}" class="wordmark" aria-label="Bayreuth AI Association e.V.">\n'
         f'{indent}  <span class="wm-comment"># Bayreuth</span>\n'
@@ -92,7 +95,7 @@ def header(on_home):
     if on_home:
         header_id, btn_id, controls, logo = "homeHeader", "homeMenuBtn", "mainNav", "#top"
     else:
-        header_id, btn_id, controls, logo = "subpageHeader", "subpageMenuBtn", "subpageSideNav", "index.html"
+        header_id, btn_id, controls, logo = "subpageHeader", "subpageMenuBtn", "subpageSideNav", "/"
     return (
         f'  <header class="subpage-header" id="{header_id}">\n'
         '    <div class="wrap subpage-header-bar">\n'

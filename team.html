@@ -22,6 +22,21 @@
   <link rel="preload" href="assets/fonts/ibm-plex-mono-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/ibm-plex-mono-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
+  <!-- Load the next page while the pointer rests on a link (or the finger touches it),
+       so the page switch feels instant. Browsers without support simply ignore this -->
+  <script type="speculationrules">
+    {
+      "prefetch": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+  </script>
 
   <link rel="stylesheet" href="styles.css?v=25" />
   <link rel="stylesheet" href="subpage.css?v=19" />
@@ -31,7 +46,7 @@
   <!-- site-nav:header -->
   <header class="subpage-header" id="subpageHeader">
     <div class="wrap subpage-header-bar">
-      <a href="index.html" class="wordmark" aria-label="Bayreuth AI Association e.V.">
+      <a href="/" class="wordmark" aria-label="Bayreuth AI Association e.V.">
         <span class="wm-comment"># Bayreuth</span>
         <span class="wm-tag">&lt; AI_Association &gt;</span>
       </a>
@@ -45,20 +60,20 @@
     <!-- site-nav:sidebar -->
     <aside class="subpage-sidebar">
       <div class="sidebar-brand">
-        <a href="index.html" class="wordmark" aria-label="Bayreuth AI Association e.V.">
+        <a href="/" class="wordmark" aria-label="Bayreuth AI Association e.V.">
           <span class="wm-comment"># Bayreuth</span>
           <span class="wm-tag">&lt; AI_Association &gt;</span>
         </a>
       </div>
       <nav class="side-nav" id="subpageSideNav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="index.html#meetings">About our meetings</a>
-        <a href="dates.html">Important dates</a>
-        <a href="projects.html">Projects</a>
-        <a href="team.html" class="is-current" aria-current="page">Team</a>
-        <a href="join.html">Join &amp; support</a>
-        <a href="resources.html">Resources</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="/">Home</a>
+        <a href="/#meetings">About our meetings</a>
+        <a href="/dates">Important dates</a>
+        <a href="/projects">Projects</a>
+        <a href="/team" class="is-current" aria-current="page">Team</a>
+        <a href="/join">Join &amp; support</a>
+        <a href="/resources">Resources</a>
+        <a href="/#contact">Contact</a>
       </nav>
     </aside>
     <!-- /site-nav:sidebar -->
@@ -194,8 +209,8 @@
     <div class="wrap footer-bar">
       <span><strong>Demo</strong> · © Bayreuth AI Association e.V.</span>
       <nav class="footer-links" aria-label="Legal and navigation">
-        <a href="legal.html">Legal Notice</a>
-        <a href="privacy.html">Privacy / Disclaimer</a>
+        <a href="/legal">Legal Notice</a>
+        <a href="/privacy">Privacy / Disclaimer</a>
         <a href="#top">↑ Top</a>
       </nav>
     </div>
