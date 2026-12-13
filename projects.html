@@ -28,7 +28,8 @@
         "where": {
           "and": [
             { "href_matches": "/*" },
-            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } }
+            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } },
+            { "not": { "href_matches": "/*.pdf" } }
           ]
         },
         "eagerness": "moderate"
@@ -166,7 +167,7 @@
           <h3 class="project-meta-label">Poster</h3>
           <ul class="resource-list project-resource-list">
             <li>
-              <a href="https://www.ai-association.uni-bayreuth.de/pool/dokumente/AI_Day_2026_poster_AIAssociation.pdf" target="_blank" rel="noopener noreferrer" class="resource-item">
+              <a href="assets/documents/AI_Day_2026_poster_AIAssociation.pdf" target="_blank" rel="noopener noreferrer" class="resource-item">
                 <span class="resource-icon-wrap"><svg class="resource-icon" aria-hidden="true"><use href="#ico-paper"></use></svg></span>
                 <span class="resource-title">Poster presented at AI Day 2026</span>
                 <span class="resource-meta">PDF <svg class="resource-arrow" aria-hidden="true"><use href="#ico-arrow"></use></svg></span>

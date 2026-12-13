@@ -25,7 +25,8 @@
         "where": {
           "and": [
             { "href_matches": "/*" },
-            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } }
+            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } },
+            { "not": { "href_matches": "/*.pdf" } }
           ]
         },
         "eagerness": "moderate"

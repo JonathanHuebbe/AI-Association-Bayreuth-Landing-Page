@@ -33,7 +33,8 @@
         "where": {
           "and": [
             { "href_matches": "/*" },
-            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } }
+            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } },
+            { "not": { "href_matches": "/*.pdf" } }
           ]
         },
         "eagerness": "moderate"
@@ -86,7 +87,7 @@
     <div class="subpage-head dates-head-compact">
       <h1 class="subpage-title">Important <span class="hl">dates</span></h1>
       <p class="subpage-lead">
-        During the lecture period we meet every other <strong>Thursday, 18:00–19:30</strong>, in building GW I.
+        During the lecture period, we meet every second <strong>Thursday from 18:00 to 19:30</strong>, in building GW I.
       </p>
     </div>
 

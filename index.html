@@ -31,7 +31,8 @@
         "where": {
           "and": [
             { "href_matches": "/*" },
-            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } }
+            { "not": { "selector_matches": "[href^='#'], [target='_blank']" } },
+            { "not": { "href_matches": "/*.pdf" } }
           ]
         },
         "eagerness": "moderate"
@@ -196,7 +197,7 @@
 
         <div class="about-body">
           <p>
-            During the lecture period we meet every other <strong>Thursday, 18:00 to 19:30</strong>,
+            During the lecture period, we meet every second <strong>Thursday from 18:00 to 19:30</strong>,
             in building GW I (next to the Mensa). You can find the exact dates and rooms on our
             <a href="/dates" class="text-link">Important dates</a> page.
             During the lecture-free period there are no in-person meetings, just one online meeting,
